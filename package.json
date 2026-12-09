@@ -1,0 +1,52 @@
+{
+  "name": "@xiaoxingyu77/qem-wasm",
+  "version": "0.2.0",
+  "description": "QEM 边折叠减面与渐进网格，C++ 实现，编译为 WebAssembly",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaoxingyu77/qem.git"
+  },
+  "keywords": [
+    "qem",
+    "mesh-simplification",
+    "progressive-mesh",
+    "webassembly",
+    "three.js"
+  ],
+  "type": "module",
+  "main": "./js/index.mjs",
+  "types": "./js/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./js/index.d.ts",
+      "default": "./js/index.mjs"
+    },
+    "./mesh": {
+      "types": "./js/mesh.d.mts",
+      "default": "./js/mesh.mjs"
+    },
+    "./qem.wasm": "./dist/qem.wasm"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "js",
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/simplify.test.mjs",
+    "test:types": "tsc -p test/tsconfig.json",
+    "bench": "node bench/bench.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@yowasp/clang": "^22.0.0-git20695-13",
+    "meshoptimizer": "^1.3.0",
+    "typescript": "^5.9.3"
+  }
+}
